@@ -28,7 +28,8 @@
     clip: 'naver_clip',
     blog: 'naver_blog',
     dg: 'daangn'
-  };  var src = map[raw] || raw;
+  };
+  var src = map[raw] || raw;
   var trackUrl = GAS + '?src=' + encodeURIComponent(src) + '&t=' + Date.now();
   var moved = false;
   function go(){
@@ -44,4 +45,5 @@
 </script>
 </body>
 </html>
+
 
