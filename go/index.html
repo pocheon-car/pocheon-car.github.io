@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>포천차유리 이동 중...</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;background:#f7f9fc;color:#0f2c4c;text-align:center;padding:24px}
+  .box{max-width:320px}
+  p{font-size:15px;font-weight:700;margin:0 0 12px}
+  a{color:#03c75a;font-size:14px;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="box">
+  <p>포천차유리 네이버 플레이스로 이동 중입니다...</p>
+  <a href="https://naver.me/5Ol2CpOj">바로 이동하기</a>
+</div>
+<script>
+(function(){
+  var PLACE = 'https://naver.me/5Ol2CpOj';
+  var GAS = 'https://script.google.com/macros/s/AKfycbw4jUMYQ49mIwXCP_iU422ZJlptkqjlqxkYlnfyJ2F5ntIV4uH_6J9H0N8rbXbNwWcO/exec';
+  var qs = new URLSearchParams(window.location.search);
+  var raw = qs.get('s') || qs.get('src') || 'direct';
+  var map = {
+    bio: 'insta_bio',
+    story: 'insta_story',
+    clip: 'naver_clip',
+    blog: 'naver_blog',
+    dg: 'daangn'
+  };  var src = map[raw] || raw;
+  var trackUrl = GAS + '?src=' + encodeURIComponent(src) + '&t=' + Date.now();
+  var moved = false;
+  function go(){
+    if(moved) return;
+    moved = true;
+    window.location.replace(PLACE);
+  }
+  try {
+    fetch(trackUrl, { mode: 'no-cors', keepalive: true }).then(go).catch(go);
+  } catch(e) {}
+  setTimeout(go, 350);
+})();
+</script>
+</body>
+</html>
+
